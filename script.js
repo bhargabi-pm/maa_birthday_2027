@@ -6,6 +6,8 @@ const invitationScreen = document.getElementById("invitation");
 
 openButton.addEventListener("click", function () {
 
+    alert("Button is working!");
+
     const envelope = document.querySelector(".envelope");
 
     envelope.classList.add("open");
