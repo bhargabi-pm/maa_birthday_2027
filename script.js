@@ -6,21 +6,19 @@ const invitationScreen = document.getElementById("invitation");
 
 openButton.addEventListener("click", function () {
 
-    alert("Button is working!");
-
     const envelope = document.querySelector(".envelope");
 
-    envelope.classList.add("open");
+    if (envelope) {
+        envelope.classList.add("open");
+    }
 
-    setTimeout(function () {
-        welcomeScreen.classList.add("hidden");
-        invitationScreen.classList.remove("hidden");
+    welcomeScreen.classList.add("hidden");
+    invitationScreen.classList.remove("hidden");
 
-        invitationScreen.scrollIntoView({
-            behavior: "smooth"
-        });
+    invitationScreen.scrollIntoView({
+        behavior: "smooth"
+    });
 
-    }, 1200);
 });
 
 // Music play and pause
