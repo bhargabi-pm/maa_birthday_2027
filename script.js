@@ -60,4 +60,30 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // Full-screen photo gallery
+    const galleryPhotos = document.querySelectorAll(".photo-gallery img");
+    const photoViewer = document.getElementById("photoViewer");
+    const expandedPhoto = document.getElementById("expandedPhoto");
+    const closePhoto = document.getElementById("closePhoto");
+
+    galleryPhotos.forEach(function (photo) {
+        photo.addEventListener("click", function () {
+            expandedPhoto.src = photo.src;
+            photoViewer.classList.add("active");
+        });
+    });
+
+    function closePhotoViewer() {
+        photoViewer.classList.remove("active");
+        expandedPhoto.src = "";
+    }
+
+    closePhoto.addEventListener("click", closePhotoViewer);
+
+    photoViewer.addEventListener("click", function (event) {
+        if (event.target === photoViewer) {
+            closePhotoViewer();
+        }
+    });
+
 });
