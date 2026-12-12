@@ -288,6 +288,7 @@ footer {
     z-index: 5;
 }
 
+
 .letter {
     position: absolute;
     width: 85%;
@@ -304,7 +305,16 @@ footer {
     font-size: 19px;
     transition: transform 1s ease;
     z-index: 2;
+    padding: 10px;
+    text-align: center;
 }
+
+.letter span {
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
 
 .envelope-heart {
     position: absolute;
