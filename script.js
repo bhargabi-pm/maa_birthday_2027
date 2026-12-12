@@ -1,48 +1,63 @@
 
-// Open the invitation
-const openButton = document.getElementById("openInvitation");
-const welcomeScreen = document.getElementById("welcome");
-const invitationScreen = document.getElementById("invitation");
+document.addEventListener("DOMContentLoaded", function () {
 
-openButton.addEventListener("click", function () {
+    const openButton = document.getElementById("openInvitation");
+    const welcomeScreen = document.getElementById("welcome");
+    const invitationScreen = document.getElementById("invitation");
 
-    const envelope = document.querySelector(".envelope");
+    // Open the birthday invitation
+    if (openButton && welcomeScreen && invitationScreen) {
 
-    if (envelope) {
-        envelope.classList.add("open");
+        openButton.addEventListener("click", function () {
+
+            const envelope = document.querySelector(".envelope");
+
+            openButton.disabled = true;
+
+            if (envelope) {
+                envelope.classList.add("open");
+            }
+
+            // Allow the envelope animation to play
+            setTimeout(function () {
+                welcomeScreen.classList.add("hidden");
+                invitationScreen.classList.remove("hidden");
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }, 900);
+        });
     }
 
-    welcomeScreen.classList.add("hidden");
-    invitationScreen.classList.remove("hidden");
+    // Music play and pause
+    const musicButton = document.getElementById("musicButton");
+    const birthdayMusic = document.getElementById("birthdayMusic");
 
-    invitationScreen.scrollIntoView({
-        behavior: "smooth"
-    });
+    if (musicButton && birthdayMusic) {
 
-});
+        musicButton.addEventListener("click", function () {
 
-// Music play and pause
-const musicButton = document.getElementById("musicButton");
-const birthdayMusic = document.getElementById("birthdayMusic");
+            if (birthdayMusic.paused) {
 
-musicButton.addEventListener("click", function () {
+                birthdayMusic.play()
+                    .then(function () {
+                        musicButton.textContent = "⏸ Pause Music";
+                    })
+                    .catch(function () {
+                        musicButton.textContent = "▶ Try Playing Music Again";
+                        alert("Please check that the birthday song file is uploaded correctly.");
+                    });
 
-    if (birthdayMusic.paused) {
+            } else {
 
-        birthdayMusic.play()
-            .then(function () {
-                musicButton.textContent = "⏸ Pause Music";
-            })
-            .catch(function () {
-                musicButton.textContent = "▶ Try Playing Music Again";
-                alert("Please add the birthday song file to the music folder first.");
-            });
+                birthdayMusic.pause();
+                musicButton.textContent = "♫ Play Music";
 
-    } else {
-
-        birthdayMusic.pause();
-        musicButton.textContent = "▶ Play Music";
-
+            }
+        });
     }
-});
 
+});
