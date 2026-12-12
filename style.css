@@ -251,3 +251,111 @@ footer {
     font-family: 'Cormorant Garamond', serif;
     font-size: 22px;
 }
+
+/* Beautiful animated birthday envelope */
+
+.envelope {
+    position: relative;
+    width: 240px;
+    height: 160px;
+    margin: 35px auto;
+    background: #d99ba5;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px rgba(150, 90, 100, 0.2);
+    perspective: 800px;
+    animation: float 2s ease-in-out infinite;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #e9b7bd;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 85px;
+    background: #c98291;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 120px;
+    background: #fffaf5;
+    top: 15px;
+    left: 7.5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    color: #a65f70;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    transition: transform 1s ease;
+    z-index: 2;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    color: white;
+    z-index: 6;
+    transition: opacity 0.5s ease;
+}
+
+.envelope.open {
+    animation: none;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    transform: translateY(-100px);
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+
+/* Celebration message */
+
+.celebration-message {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 28px 22px;
+    background: #fff1ef;
+    border: 1px solid #efd8d6;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(150, 90, 100, 0.1);
+}
+
+.celebration-message h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    color: #a65f70;
+    margin-bottom: 15px;
+}
+
+.celebration-message p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #806568;
+    margin: 10px 0;
+}
